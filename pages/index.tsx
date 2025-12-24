@@ -52,7 +52,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-5xl mx-auto">
-        
+
         {/* Header */}
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-2xl font-bold text-gray-800">Notion Integration Demo</h1>
@@ -80,33 +80,34 @@ export default function Dashboard() {
               {pages.map((page) => (
                 <tr key={page.notion_id} className="hover:bg-gray-50">
                   <td className="p-4 font-medium text-gray-900">{page.title}</td>
-                  
+
                   {/* Displaying raw notion data cleanly */}
                   <td className="p-4 text-sm text-gray-500">
-                     <div className="space-y-1">
-                        {/* Example: Extracting a mock "Due Date" if it exists */}
-                        {page.notion_data.properties?.["Due Date"]?.date?.start && (
-                          <span className="block text-xs bg-gray-100 px-2 py-1 rounded w-fit">
-                             📅 {page.notion_data.properties["Due Date"].date.start}
-                          </span>
-                        )}
-                        {/* Example: Extracting a mock "Status" from Notion */}
-                        {page.notion_data.properties?.["Status"]?.select?.name && (
-                          <span className="block text-xs text-gray-400">
-                            Notion: {page.notion_data.properties["Status"].select.name}
-                          </span>
-                        )}
-                     </div>
+                    <div className="space-y-1">
+                      {/* FIX: Removed .properties to match backend structure */}
+                      {page.notion_data?.["Due Date"]?.date?.start && (
+                        <span className="block text-xs bg-gray-100 px-2 py-1 rounded w-fit border border-gray-200">
+                          📅 {page.notion_data["Due Date"].date.start}
+                        </span>
+                      )}
+                      {/* FIX: Removed .properties */}
+                      {page.notion_data?.["Status"]?.select?.name && (
+                        <span className="block text-xs text-gray-400">
+                          Notion: {page.notion_data["Status"].select.name}
+                        </span>
+                      )}
+                    </div>
                   </td>
 
                   <td className="p-4">
                     <select
                       value={page.internal_status}
                       onChange={(e) => handleStatusChange(page.notion_id, e.target.value)}
-                      className={`text-sm border rounded px-2 py-1 font-medium
-                        ${page.internal_status === 'NEW' ? 'text-blue-600 bg-blue-50 border-blue-200' : ''}
-                        ${page.internal_status === 'APPROVED' ? 'text-green-600 bg-green-50 border-green-200' : ''}
-                        ${page.internal_status === 'REJECTED' ? 'text-red-600 bg-red-50 border-red-200' : ''}
+                      className={`text-sm border rounded px-2 py-1 font-medium cursor-pointer outline-none focus:ring-2 focus:ring-offset-1
+                        ${page.internal_status === 'NEW' ? 'text-blue-600 bg-blue-50 border-blue-200 focus:ring-blue-200' : ''}
+                        ${page.internal_status === 'REVIEW' ? 'text-amber-600 bg-amber-50 border-amber-200 focus:ring-amber-200' : ''}
+                        ${page.internal_status === 'APPROVED' ? 'text-green-600 bg-green-50 border-green-200 focus:ring-green-200' : ''}
+                        ${page.internal_status === 'REJECTED' ? 'text-red-600 bg-red-50 border-red-200 focus:ring-red-200' : ''}
                       `}
                     >
                       <option value="NEW">New</option>
@@ -121,7 +122,7 @@ export default function Dashboard() {
                   </td>
                 </tr>
               ))}
-              
+
               {pages.length === 0 && !loading && (
                 <tr>
                   <td colSpan={4} className="p-8 text-center text-gray-500">
